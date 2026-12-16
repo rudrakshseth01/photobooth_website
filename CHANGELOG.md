@@ -4,6 +4,13 @@ All notable development runs and changes to this repository are documented here.
 
 ---
 
+## 2026-12-17 — Strict Enquiry Form Validation (Frontend + Backend)
+- **Purpose:** Harden validation on Hardware & Event enquiry forms (`HardwareEnquiryForm.tsx`, `EventEnquiryForm.tsx`, `backend/app/schemas/enquiry.py`).
+- **Changes:** Enforced 10–15 digit phone/WhatsApp format, trimmed non-blank letter checks on names/cities/states, blocked past IST event dates, enabled `onBlur` validation, synced async `products` `<select>` default in `HardwareEnquiryForm`, and expanded Vitest assertions.
+- **Verified:** `pytest` (6/6), `ruff`, `mypy`, `tsc --noEmit`, `vitest` (3/3), `vite build`.
+
+---
+
 ## 2026-12-17 — Fix SPA Nested-Route 404 on Vercel (`frontend/vercel.json`)
 - **Purpose:** Fix 404 on direct/refreshed nested React routes (e.g. `/hardware`) on `https://photoboothwebsite.vercel.app/`.
 - **Files Changed:** Added `frontend/vercel.json` with SPA rewrite `/(.*) -> /index.html` for the `web` Vite service.

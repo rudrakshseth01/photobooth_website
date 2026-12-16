@@ -42,41 +42,46 @@ export function ContactPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-white/12 bg-stage-card p-5 flex items-start gap-3">
-            <Mail className="mt-0.5 size-4 text-primary shrink-0" />
-            <div className="text-sm">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-stage-muted">
-                Email
-              </p>
-              <p className="mt-1 text-white">
-                {siteConfig?.contact_email || "hello@framethefit.in"}
-              </p>
-            </div>
+        {siteConfig &&
+        (siteConfig.contact_email ||
+          siteConfig.contact_phone ||
+          siteConfig.business_location) ? (
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {siteConfig.contact_email ? (
+              <div className="rounded-2xl border border-white/12 bg-stage-card p-5 flex items-start gap-3">
+                <Mail className="mt-0.5 size-4 text-primary shrink-0" />
+                <div className="text-sm">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-stage-muted">
+                    Email
+                  </p>
+                  <p className="mt-1 text-white">{siteConfig.contact_email}</p>
+                </div>
+              </div>
+            ) : null}
+            {siteConfig.contact_phone ? (
+              <div className="rounded-2xl border border-white/12 bg-stage-card p-5 flex items-start gap-3">
+                <Phone className="mt-0.5 size-4 text-primary shrink-0" />
+                <div className="text-sm">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-stage-muted">
+                    Phone / WhatsApp
+                  </p>
+                  <p className="mt-1 text-white">{siteConfig.contact_phone}</p>
+                </div>
+              </div>
+            ) : null}
+            {siteConfig.business_location ? (
+              <div className="rounded-2xl border border-white/12 bg-stage-card p-5 flex items-start gap-3">
+                <MapPin className="mt-0.5 size-4 text-primary shrink-0" />
+                <div className="text-sm">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-stage-muted">
+                    Operations
+                  </p>
+                  <p className="mt-1 text-white">{siteConfig.business_location}</p>
+                </div>
+              </div>
+            ) : null}
           </div>
-          <div className="rounded-2xl border border-white/12 bg-stage-card p-5 flex items-start gap-3">
-            <Phone className="mt-0.5 size-4 text-primary shrink-0" />
-            <div className="text-sm">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-stage-muted">
-                Phone / WhatsApp
-              </p>
-              <p className="mt-1 text-white">
-                {siteConfig?.contact_phone || "+91 98200 00000"}
-              </p>
-            </div>
-          </div>
-          <div className="rounded-2xl border border-white/12 bg-stage-card p-5 flex items-start gap-3">
-            <MapPin className="mt-0.5 size-4 text-primary shrink-0" />
-            <div className="text-sm">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-stage-muted">
-                Operations
-              </p>
-              <p className="mt-1 text-white">
-                {siteConfig?.business_location || "Mumbai & Bengaluru, India"}
-              </p>
-            </div>
-          </div>
-        </div>
+        ) : null}
 
         <div className="inline-flex rounded-xl border border-white/12 bg-stage-card p-1">
           <button

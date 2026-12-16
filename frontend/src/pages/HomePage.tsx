@@ -208,11 +208,11 @@ export function HomePage() {
                 Featured Hardware
               </p>
               <h2 className="mt-2 font-display text-3xl text-white sm:text-4xl">
-                Precision Enclosures Built for the Road
+                Our Signature Event Booth
               </h2>
             </div>
             <Button asChild variant="secondaryDark" size="sm">
-              <Link to="/hardware">View All Models</Link>
+              <Link to="/hardware">View Hardware Details</Link>
             </Button>
           </div>
 

@@ -1,7 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { Loader2, Send } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "@/components/ui/Button";
@@ -10,22 +10,46 @@ import { ErrorState, ReceiptCard } from "@/components/ui/StateViews";
 import { publicApi } from "@/services/publicApi";
 import type { EnquirySubmissionReceipt, HardwareProduct } from "@/types/api";
 
+const PHONE_REGEX = /^\+?[0-9\s\-()]{10,20}$/;
+
 const hardwareEnquirySchema = z.object({
-  full_name: z.string().min(2, "Full name is required"),
-  email: z.string().email("Enter a valid email address"),
-  phone: z.string().min(7, "Phone or WhatsApp number is required"),
-  product_name: z.string().min(2, "Select or enter a booth model"),
-  quantity: z.coerce.number().int().min(1, "Quantity must be at least 1").max(500),
-  delivery_city: z.string().min(2, "Delivery city is required"),
-  delivery_state: z.string().min(2, "Delivery state is required"),
-  business_name: z.string().optional(),
-  preferred_configuration: z.string().optional(),
-  camera_requirements: z.string().optional(),
-  printer_requirements: z.string().optional(),
-  display_requirements: z.string().optional(),
-  customization_notes: z.string().optional(),
-  purchase_timeline: z.string().optional(),
-  additional_notes: z.string().optional(),
+  full_name: z
+    .string()
+    .trim()
+    .min(2, "Full name must be at least 2 characters")
+    .refine((v) => /[a-zA-Z]/.test(v), "Enter a valid full name"),
+  email: z.string().trim().email("Enter a valid email address"),
+  phone: z
+    .string()
+    .trim()
+    .regex(PHONE_REGEX, "Enter a valid 10–15 digit phone or WhatsApp number")
+    .refine((v) => v.replace(/\D/g, "").length >= 10 && v.replace(/\D/g, "").length <= 15, {
+      message: "Phone number must have 10 to 15 digits",
+    }),
+  product_name: z.string().trim().min(2, "Select or enter a booth model"),
+  quantity: z.coerce
+    .number({ invalid_type_error: "Enter a valid quantity" })
+    .int("Quantity must be a whole number")
+    .min(1, "Quantity must be at least 1")
+    .max(500, "Maximum quantity is 500"),
+  delivery_city: z
+    .string()
+    .trim()
+    .min(2, "Delivery city is required")
+    .refine((v) => /[a-zA-Z]/.test(v), "Enter a valid city name"),
+  delivery_state: z
+    .string()
+    .trim()
+    .min(2, "Delivery state is required")
+    .refine((v) => /[a-zA-Z]/.test(v), "Enter a valid state name"),
+  business_name: z.string().trim().optional(),
+  preferred_configuration: z.string().trim().optional(),
+  camera_requirements: z.string().trim().optional(),
+  printer_requirements: z.string().trim().optional(),
+  display_requirements: z.string().trim().optional(),
+  customization_notes: z.string().trim().optional(),
+  purchase_timeline: z.string().trim().optional(),
+  additional_notes: z.string().trim().optional(),
   website: z.string().optional(),
 });
 
@@ -45,16 +69,26 @@ export function HardwareEnquiryForm({
   const {
     register,
     handleSubmit,
+    setValue,
+    watch,
     reset,
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(hardwareEnquirySchema),
+    mode: "onBlur",
     defaultValues: {
       product_name: defaultProduct?.name || products[0]?.name || "",
       quantity: 1,
       website: "",
     },
   });
+
+  const currentProduct = watch("product_name");
+  useEffect(() => {
+    if (!currentProduct && (defaultProduct?.name || products[0]?.name)) {
+      setValue("product_name", defaultProduct?.name || products[0].name);
+    }
+  }, [currentProduct, defaultProduct, products, setValue]);
 
   const mutation = useMutation({
     mutationFn: (values: FormValues) => {
@@ -191,7 +225,7 @@ export function HardwareEnquiryForm({
           ) : (
             <Input
               id="hw-product"
-              placeholder="FTF Noir Pro Tower"
+              placeholder="FTF Signature Oval Booth"
               {...register("product_name")}
             />
           )}

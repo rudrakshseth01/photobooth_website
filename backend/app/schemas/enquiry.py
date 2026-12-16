@@ -1,16 +1,33 @@
+import re
 import uuid
 from datetime import date, datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 from app.schemas.common import PaginatedMeta
+from app.utils.time import ist_today
+
+
+def _validate_phone(value: str) -> str:
+    cleaned = value.strip()
+    digits = re.sub(r"\D", "", cleaned)
+    if not re.match(r"^\+?[0-9\s\-()]{10,20}$", cleaned) or not (10 <= len(digits) <= 15):
+        raise ValueError("Enter a valid 10 to 15 digit phone or WhatsApp number")
+    return cleaned
+
+
+def _validate_non_blank_letters(value: str, field_label: str) -> str:
+    cleaned = value.strip()
+    if len(cleaned) < 2 or not re.search(r"[A-Za-z]", cleaned):
+        raise ValueError(f"{field_label} must contain at least 2 characters with letters")
+    return cleaned
 
 
 class HardwareEnquiryCreate(BaseModel):
     full_name: str = Field(min_length=2, max_length=150)
     email: EmailStr
-    phone: str = Field(min_length=7, max_length=40)
+    phone: str = Field(min_length=10, max_length=40)
     product_id: uuid.UUID | None = None
     product_name: str = Field(min_length=2, max_length=180)
     quantity: int = Field(ge=1, le=500, default=1)
@@ -27,11 +44,31 @@ class HardwareEnquiryCreate(BaseModel):
     source_page: str | None = Field(default=None, max_length=120)
     website: str | None = Field(default=None, max_length=200)  # Honeypot
 
+    @field_validator("full_name")
+    @classmethod
+    def check_full_name(cls, v: str) -> str:
+        return _validate_non_blank_letters(v, "Full name")
+
+    @field_validator("delivery_city")
+    @classmethod
+    def check_city(cls, v: str) -> str:
+        return _validate_non_blank_letters(v, "Delivery city")
+
+    @field_validator("delivery_state")
+    @classmethod
+    def check_state(cls, v: str) -> str:
+        return _validate_non_blank_letters(v, "Delivery state")
+
+    @field_validator("phone")
+    @classmethod
+    def check_phone(cls, v: str) -> str:
+        return _validate_phone(v)
+
 
 class EventEnquiryCreate(BaseModel):
     full_name: str = Field(min_length=2, max_length=150)
     email: EmailStr
-    phone: str = Field(min_length=7, max_length=40)
+    phone: str = Field(min_length=10, max_length=40)
     event_type: str = Field(min_length=2, max_length=100)
     event_date: date
     city: str = Field(min_length=2, max_length=120)
@@ -45,6 +82,36 @@ class EventEnquiryCreate(BaseModel):
     additional_notes: str | None = Field(default=None, max_length=2000)
     source_page: str | None = Field(default=None, max_length=120)
     website: str | None = Field(default=None, max_length=200)  # Honeypot
+
+    @field_validator("full_name")
+    @classmethod
+    def check_full_name(cls, v: str) -> str:
+        return _validate_non_blank_letters(v, "Full name")
+
+    @field_validator("city")
+    @classmethod
+    def check_city(cls, v: str) -> str:
+        return _validate_non_blank_letters(v, "City")
+
+    @field_validator("venue")
+    @classmethod
+    def check_venue(cls, v: str) -> str:
+        cleaned = v.strip()
+        if len(cleaned) < 2:
+            raise ValueError("Venue is required")
+        return cleaned
+
+    @field_validator("phone")
+    @classmethod
+    def check_phone(cls, v: str) -> str:
+        return _validate_phone(v)
+
+    @field_validator("event_date")
+    @classmethod
+    def check_future_date(cls, v: date) -> date:
+        if v < ist_today():
+            raise ValueError("Event date cannot be in the past")
+        return v
 
 
 class EnquirySubmissionReceipt(BaseModel):

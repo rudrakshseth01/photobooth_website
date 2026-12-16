@@ -43,9 +43,9 @@ class Settings(BaseSettings):
 
     BRAND_NAME: str = "Frame The Fit"
     BRAND_TAGLINE: str = "Photo Booth Hardware, Software & Event Experiences"
-    CONTACT_EMAIL: str = "hello@framethefit.in"
-    CONTACT_PHONE: str = "+91 98200 00000"
-    BUSINESS_LOCATION: str = "Mumbai & Bengaluru, India"
+    CONTACT_EMAIL: str = ""
+    CONTACT_PHONE: str = ""
+    BUSINESS_LOCATION: str = ""
 
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod

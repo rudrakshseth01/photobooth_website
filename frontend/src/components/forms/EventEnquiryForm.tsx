@@ -10,21 +10,50 @@ import { ErrorState, ReceiptCard } from "@/components/ui/StateViews";
 import { publicApi } from "@/services/publicApi";
 import type { EnquirySubmissionReceipt } from "@/types/api";
 
+const PHONE_REGEX = /^\+?[0-9\s\-()]{10,20}$/;
+
+function todayISTString(): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date());
+}
+
 const eventEnquirySchema = z.object({
-  full_name: z.string().min(2, "Full name is required"),
-  phone: z.string().min(7, "Phone or WhatsApp number is required"),
-  email: z.string().email("Enter a valid email address"),
-  event_type: z.string().min(2, "Event type is required"),
-  event_date: z.string().min(8, "Event date is required"),
-  city: z.string().min(2, "City is required"),
-  venue: z.string().min(2, "Venue or location is required"),
-  guest_count: z.coerce.number().int().min(1, "Estimated guest count is required").max(50000),
-  event_time: z.string().optional(),
+  full_name: z
+    .string()
+    .trim()
+    .min(2, "Full name must be at least 2 characters")
+    .refine((v) => /[a-zA-Z]/.test(v), "Enter a valid full name"),
+  phone: z
+    .string()
+    .trim()
+    .regex(PHONE_REGEX, "Enter a valid 10–15 digit phone or WhatsApp number")
+    .refine((v) => v.replace(/\D/g, "").length >= 10 && v.replace(/\D/g, "").length <= 15, {
+      message: "Phone number must have 10 to 15 digits",
+    }),
+  email: z.string().trim().email("Enter a valid email address"),
+  event_type: z.string().trim().min(2, "Event type is required"),
+  event_date: z
+    .string()
+    .min(8, "Event date is required")
+    .refine((val) => val >= todayISTString(), {
+      message: "Event date cannot be in the past",
+    }),
+  city: z
+    .string()
+    .trim()
+    .min(2, "City is required")
+    .refine((v) => /[a-zA-Z]/.test(v), "Enter a valid city name"),
+  venue: z.string().trim().min(2, "Venue or location is required"),
+  guest_count: z.coerce
+    .number({ invalid_type_error: "Enter a valid guest count" })
+    .int("Guest count must be a whole number")
+    .min(1, "Estimated guest count must be at least 1")
+    .max(50000, "Maximum guest count is 50,000"),
+  event_time: z.string().trim().optional(),
   duration_hours: z.union([z.coerce.number().int().min(1).max(72), z.literal("")]).optional(),
-  booth_preference: z.string().optional(),
-  print_requirements: z.string().optional(),
-  digital_sharing: z.string().optional(),
-  additional_notes: z.string().optional(),
+  booth_preference: z.string().trim().optional(),
+  print_requirements: z.string().trim().optional(),
+  digital_sharing: z.string().trim().optional(),
+  additional_notes: z.string().trim().optional(),
   website: z.string().optional(),
 });
 
@@ -47,6 +76,7 @@ export function EventEnquiryForm({
     formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(eventEnquirySchema),
+    mode: "onBlur",
     defaultValues: {
       event_type: "Wedding",
       event_date: selectedDate || "",

@@ -51,12 +51,12 @@ export function HardwarePage() {
             Division 01 · Photo Booth Hardware
           </p>
           <h1 className="max-w-3xl font-display text-4xl leading-[1.06] text-white sm:text-5xl lg:text-6xl">
-            Commercial Enclosures Engineered for Reliability.
+            Our Signature Photo Booth Enclosure.
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-stage-muted sm:text-lg">
-            Purpose-built photo booth hardware for Indian event agencies and studios. Every
-            enclosure pairs clean industrial design with serviceable camera, display, and
-            thermal printer bays.
+            Currently available in our flagship FTF Signature Oval Booth build—combining a
+            sculpted gold-bezel frame, portrait touchscreen, upper camera bay, and rolling DNP
+            printer stand for Indian event studios.
           </p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Button asChild>
@@ -77,10 +77,10 @@ export function HardwarePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-10">
           <div className="space-y-2">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-primary">
-              Available Booth Models
+              Current Model
             </p>
             <h2 className="font-display text-3xl text-white sm:text-4xl">
-              Hardware Lineup
+              Flagship Booth Hardware
             </h2>
           </div>
 
