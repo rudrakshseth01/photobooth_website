@@ -19,7 +19,7 @@ const SOFTWARE_FAQS: FaqItem[] = [
   {
     question: "How do I access the Frame The Fit SaaS application?",
     answer:
-      "The Frame The Fit Studio Cloud & Kiosk OS is hosted independently at framethefit.vercel.app. Studios can sign in, apply for a studio workspace, or request a demo directly through the links on this page.",
+      "The Frame The Fit Studio Cloud & Kiosk OS is hosted independently at framethefitapp.vercel.app. Studios can sign in, apply for a studio workspace, or request a demo directly through the links on this page.",
   },
   {
     question: "Does the kiosk work if venue Wi-Fi drops mid-event?",
