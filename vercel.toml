@@ -1,0 +1,19 @@
+# Vercel Services configuration — Single-Project React (Vite) + FastAPI Deployment
+# Docs: https://vercel.com/docs/services
+
+[services.web]
+root = "frontend"
+framework = "vite"
+
+[services.api]
+root = "backend"
+framework = "fastapi"
+entrypoint = "app.main:app"
+
+[[rewrites]]
+source = "/api/(.*)"
+destination = { service = "api" }
+
+[[rewrites]]
+source = "/(.*)"
+destination = { service = "web" }
