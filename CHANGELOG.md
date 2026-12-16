@@ -4,6 +4,12 @@ All notable development runs and changes to this repository are documented here.
 
 ---
 
+## 2026-12-17 — Fix SPA Nested-Route 404 on Vercel (`frontend/vercel.json`)
+- **Purpose:** Fix 404 on direct/refreshed nested React routes (e.g. `/hardware`) on `https://photoboothwebsite.vercel.app/`.
+- **Files Changed:** Added `frontend/vercel.json` with SPA rewrite `/(.*) -> /index.html` for the `web` Vite service.
+
+---
+
 ## 2026-12-16 — Phase 5: Vercel Preview Readiness Check (Blocked on CLI/Auth)
 - **Purpose:** Verify Vercel Services configuration, CLI authentication, Git linkage, and deploy a Preview build.
 - **Outcome:** `vercel.toml`, `backend/pyproject.toml`, and `frontend/package.json` verified clean with no conflicting `vercel.json`. Preview deployment did not run because `vercel` CLI is not installed/authenticated, `.vercel/` is not linked, and `.git/` is not initialized. No production or preview database was modified.
