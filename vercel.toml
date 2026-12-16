@@ -15,5 +15,9 @@ source = "/api/(.*)"
 destination = { service = "api" }
 
 [[rewrites]]
+source = "/((?!api/|assets/|.*\\..*).*)"
+destination = "/index.html"
+
+[[rewrites]]
 source = "/(.*)"
 destination = { service = "web" }
