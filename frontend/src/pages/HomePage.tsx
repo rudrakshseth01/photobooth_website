@@ -222,7 +222,50 @@ export function HomePage() {
           ) : null}
 
           {!productsLoading && !productsError ? (
-            featuredProducts.length > 0 ? (
+            featuredProducts.length === 1 ? (
+              (() => {
+                const product = featuredProducts[0];
+                const primaryImage =
+                  product.images.find((i) => i.is_primary) || product.images[0];
+                return (
+                  <Link
+                    to={`/hardware/${product.slug}`}
+                    className="group grid grid-cols-1 items-center overflow-hidden rounded-2xl border border-white/12 bg-stage-card transition-colors hover:border-primary/50 lg:grid-cols-12"
+                  >
+                    <div className="bg-stage-deep p-4 lg:col-span-5 flex items-center justify-center">
+                      {primaryImage ? (
+                        <img
+                          src={primaryImage.image_url}
+                          alt={primaryImage.alt_text}
+                          loading="lazy"
+                          className="max-h-[480px] w-full rounded-xl object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                        />
+                      ) : (
+                        <div className="flex aspect-[3/4] w-full items-center justify-center text-stage-muted">
+                          <Camera className="size-10" />
+                        </div>
+                      )}
+                    </div>
+                    <div className="p-6 sm:p-10 lg:col-span-7 space-y-4">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
+                        Flagship Model
+                      </p>
+                      <h3 className="font-display text-3xl text-white sm:text-4xl">
+                        {product.name}
+                      </h3>
+                      {product.tagline ? (
+                        <p className="text-sm leading-relaxed text-stage-muted sm:text-base">
+                          {product.tagline}
+                        </p>
+                      ) : null}
+                      <p className="pt-2 font-mono text-xs text-primary">
+                        Inspect Full Specifications →
+                      </p>
+                    </div>
+                  </Link>
+                );
+              })()
+            ) : featuredProducts.length > 1 ? (
               <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                 {featuredProducts.map((product) => {
                   const primaryImage =
@@ -233,13 +276,13 @@ export function HomePage() {
                       to={`/hardware/${product.slug}`}
                       className="group overflow-hidden rounded-2xl border border-white/12 bg-stage-card transition-colors hover:border-primary/50"
                     >
-                      <div className="aspect-[4/3] overflow-hidden bg-stage-deep">
+                      <div className="aspect-[3/4] overflow-hidden bg-stage-deep p-3">
                         {primaryImage ? (
                           <img
                             src={primaryImage.image_url}
                             alt={primaryImage.alt_text}
                             loading="lazy"
-                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                            className="h-full w-full rounded-xl object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                           />
                         ) : (
                           <div className="flex h-full items-center justify-center text-stage-muted">

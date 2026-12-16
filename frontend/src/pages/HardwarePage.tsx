@@ -99,7 +99,73 @@ export function HardwarePage() {
             />
           ) : null}
 
-          {!isLoading && !isError && products && products.length > 0 ? (
+          {!isLoading && !isError && products && products.length === 1 ? (
+            (() => {
+              const product = products[0];
+              const primaryImage =
+                product.images.find((i) => i.is_primary) || product.images[0];
+              return (
+                <article className="grid grid-cols-1 overflow-hidden rounded-2xl border border-white/12 bg-stage-card lg:grid-cols-12">
+                  <div className="bg-stage-deep p-4 lg:col-span-5 flex items-center justify-center">
+                    {primaryImage ? (
+                      <img
+                        src={primaryImage.image_url}
+                        alt={primaryImage.alt_text}
+                        className="max-h-[540px] w-full rounded-xl object-contain"
+                      />
+                    ) : (
+                      <div className="flex aspect-[3/4] w-full items-center justify-center text-stage-muted">
+                        <Camera className="size-10" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
+                    <div className="space-y-4">
+                      <div>
+                        <h3 className="font-display text-3xl text-white">{product.name}</h3>
+                        {product.tagline ? (
+                          <p className="mt-2 text-sm leading-relaxed text-stage-muted sm:text-base">
+                            {product.tagline}
+                          </p>
+                        ) : null}
+                      </div>
+
+                      {Object.keys(product.specifications).length > 0 ? (
+                        <dl className="divide-y divide-white/10 border-t border-white/10 pt-3">
+                          {Object.entries(product.specifications).map(([key, val]) => (
+                            <div
+                              key={key}
+                              className="flex items-start justify-between gap-4 py-2.5 text-xs sm:text-sm"
+                            >
+                              <dt className="font-mono uppercase tracking-wider text-stage-muted">
+                                {key}
+                              </dt>
+                              <dd className="text-right text-white/90">{val}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      ) : null}
+                    </div>
+
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+                      <Link
+                        to={`/hardware/${product.slug}`}
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                      >
+                        Full Specifications &amp; Options
+                        <ArrowRight className="size-4" />
+                      </Link>
+                      <Button asChild size="sm">
+                        <a href="#hardware-quote">Request Quote</a>
+                      </Button>
+                    </div>
+                  </div>
+                </article>
+              );
+            })()
+          ) : null}
+
+          {!isLoading && !isError && products && products.length > 1 ? (
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
               {products.map((product) => {
                 const primaryImage =
@@ -110,13 +176,13 @@ export function HardwarePage() {
                     className="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/12 bg-stage-card"
                   >
                     <div>
-                      <div className="aspect-[4/3] overflow-hidden bg-stage-deep">
+                      <div className="aspect-[3/4] overflow-hidden bg-stage-deep p-3">
                         {primaryImage ? (
                           <img
                             src={primaryImage.image_url}
                             alt={primaryImage.alt_text}
                             loading="lazy"
-                            className="h-full w-full object-cover"
+                            className="h-full w-full rounded-xl object-contain"
                           />
                         ) : (
                           <div className="flex h-full items-center justify-center text-stage-muted">

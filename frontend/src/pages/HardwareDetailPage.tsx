@@ -47,11 +47,11 @@ export function HardwareDetailPage() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="lg:col-span-6 space-y-4">
                 {product.images[0] ? (
-                  <div className="overflow-hidden rounded-2xl border border-white/12 bg-stage-deep">
+                  <div className="overflow-hidden rounded-2xl border border-white/12 bg-stage-deep p-3">
                     <img
                       src={product.images[0].image_url}
                       alt={product.images[0].alt_text}
-                      className="aspect-[4/3] w-full object-cover"
+                      className="mx-auto max-h-[660px] w-full rounded-xl object-contain"
                     />
                   </div>
                 ) : null}
