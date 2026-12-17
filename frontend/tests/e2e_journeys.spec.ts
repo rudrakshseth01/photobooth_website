@@ -168,8 +168,13 @@ test.describe("Frame The Fit Parent Website E2E", () => {
     await page.goto("/privacy-policy");
     await expect(page.getByRole("heading", { name: /Privacy Policy/i })).toBeVisible();
 
-    await page.goto("/terms-and-conditions");
+    // Footer link navigation should reset scroll position to top of destination page
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.locator("footer").getByRole("link", { name: "Terms & Conditions" }).click();
+    await page.waitForURL("**/terms-and-conditions");
     await expect(page.getByRole("heading", { name: /Terms/i })).toBeVisible();
+    const scrollYAfterFooterNav = await page.evaluate(() => window.scrollY);
+    expect(scrollYAfterFooterNav).toBe(0);
 
     await page.goto("/admin/dashboard");
     await page.waitForURL("**/admin/login");
