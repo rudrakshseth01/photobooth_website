@@ -4,6 +4,14 @@ All notable development runs and changes to this repository are documented here.
 
 ---
 
+## 2026-12-17 — AI Engineering Environment Upgrade (Graphify, Ponytail, Workflow Skills, ESLint, Playwright E2E)
+- **Purpose:** Upgrade the parent repository's AI engineering intelligence, codebase navigation, static boundary checks, and browser E2E testing using `PARENT_WEBSITE_ENGINEERING_KNOWLEDGE_HANDOFF.md` without altering application architecture or SaaS separation.
+- **Files Created:** `.graphifyignore`, `graphify-out/query.py`, `.agents/rules/ponytail.md`, `.agents/skills/{feature-development,database-changes,debugging,production-check,ui-development,security-audit}/SKILL.md`, `frontend/eslint.config.js`, `frontend/playwright.config.ts`, `frontend/tests/e2e_journeys.spec.ts`.
+- **Files Updated:** `AGENTS.md` (Source-of-Truth hierarchy, rejected patterns, Ponytail/Graphify/Playwright gates), `.gitignore` (Playwright outputs), `frontend/package.json` (`tsc -p tsconfig.app.json --noEmit && eslint src`, `test:e2e`), `frontend/src/pages/HardwarePage.tsx` (fixed missing `appConfig` import caught by Playwright E2E + `tsc -p tsconfig.app.json`), `docs/TESTING.md`.
+- **Verification:** Rebuilt Graphify cleanly (`103` files, `813` nodes, `1368` edges, `75` communities vs. `645` `.venv`/skill-polluted files); verified `npm run lint`, `npm run test` (3/3), `npm run build`, `npm run test:e2e` (5/5 Chromium tests with mocked `/api/v1/*`), and backend `pytest` (6/6), `ruff`, `mypy`.
+
+---
+
 ## 2026-12-17 — Phase 6: Parent Website Brand & SaaS Synchronization
 - **Purpose:** Align the Parent website (`framethefit.vercel.app`) with `Frame The Fit Software` (`framethefitapp.vercel.app`) per `docs/audits/CROSS_WEBSITE_BRAND_AND_PRODUCT_SYNC_AUDIT.md`.
 - **Files Changed:**

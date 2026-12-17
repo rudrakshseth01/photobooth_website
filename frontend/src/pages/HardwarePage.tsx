@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { FaqAccordion, type FaqItem } from "@/components/ui/FaqAccordion";
 import { EmptyState, ErrorState, LoadingState } from "@/components/ui/StateViews";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { appConfig } from "@/lib/config";
 import { publicApi } from "@/services/publicApi";
 
 const HARDWARE_FAQS: FaqItem[] = [

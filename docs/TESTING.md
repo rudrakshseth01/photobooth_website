@@ -24,23 +24,33 @@ cd backend
 
 ---
 
-## 2. Frontend Tests (`frontend/src/test/`)
+## 2. Frontend Tests (`frontend/src/test/` & `frontend/tests/`)
 
 Run inside `frontend/`:
 ```powershell
 cd frontend
-npm run lint     # tsc --noEmit
-npm run test     # vitest run
-npm run build    # tsc --noEmit && vite build
+npm run typecheck # tsc -p tsconfig.app.json --noEmit
+npm run lint      # tsc -p tsconfig.app.json --noEmit && eslint src
+npm run test      # vitest run
+npm run test:e2e  # playwright test (headless Chromium + Vite dev server, mocked /api/v1/*)
+npm run build     # tsc -p tsconfig.app.json --noEmit && vite build
 ```
 
-### Currently Covered (`src/test/app.test.tsx` — 3 tests)
+### Currently Covered (`src/test/app.test.tsx` — 3 unit tests)
 1. `HardwareEnquiryForm` validation errors on empty submit + successful submission displaying `ReceiptCard` reference number.
 2. `EventEnquiryForm` displaying `ErrorState` alert when API rejects.
 3. `AdminGuard` redirecting unauthenticated users to `/admin/login`.
 
+### Playwright Browser E2E (`tests/e2e_journeys.spec.ts` — 5 tests)
+Mocks `/api/v1/**` via `page.route` (zero real form submissions or database writes) and spins up Vite via `playwright.config.ts`:
+1. Homepage load + desktop (`1280x800`) and mobile (`390x844`) zero horizontal overflow + mobile drawer toggle.
+2. Hardware catalogue + `/hardware/:slug` detail + mocked hardware quote submission (`HW-E2E-001` receipt).
+3. `/software` and `/software/apply` external SaaS CTA links (`framethefitapp.vercel.app`).
+4. `/events/availability` IST calendar + mocked event enquiry submission (`EV-E2E-001` receipt).
+5. `/contact` software cross-navigation card, legal pages (`/privacy-policy`, `/terms-and-conditions`), and `/admin/dashboard` -> `/admin/login` redirect.
+
 ### Frontend Test Limitations
-- All API calls are mocked (`vi.spyOn`); there is no live E2E Playwright/browser test suite against the running FastAPI + PostgreSQL stack yet.
+- Both Vitest and Playwright mock `/api/v1/*` responses; live end-to-end integration against PostgreSQL/Supabase is not exercised by the frontend suites.
 
 ---
 

@@ -1,0 +1,25 @@
+# Exclude virtual environments, dependencies, build artifacts, and vendored skill internals
+backend/.venv/
+**/node_modules/
+frontend/dist/
+frontend/.vite/
+graphify-out/
+.agents/skills/
+.git/
+.vercel/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+**/__pycache__/
+*.pyc
+*.lock
+package-lock.json
+skills-lock.json
+*.log
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.svg
+*.ico
+*.woff2

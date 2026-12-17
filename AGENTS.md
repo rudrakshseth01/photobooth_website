@@ -3,7 +3,11 @@
 > **MANDATORY FIRST STEP FOR EVERY CLI TASK OR DEVELOPMENT RUN:**
 > At the beginning of every new CLI task or development run, read this root `AGENTS.md`, `PROJECT_STATUS.md`, `ARCHITECTURE.md`, and relevant documentation (`DECISIONS.md`, `RUNBOOK.md`, `docs/API.md`, `docs/DATABASE.md`, `docs/SECURITY.md`, `docs/TESTING.md`, `docs/design-system/SHARED_BRAND_DESIGN_SYSTEM.md`) **before planning or changing anything**.
 >
-> Do not rely on conversation history as the source of project truth. The actual repository source code and these documentation files are authoritative. If documentation conflicts with implementation, investigate and report the discrepancy instead of blindly following outdated documentation.
+> ### Source-of-Truth Hierarchy
+> 1. **Current Codebase, Schemas & Migrations** (`frontend/src/`, `backend/app/`, `backend/migrations/`, `vercel.toml`) — **PRIMARY TRUTH**
+> 2. **Graphify Knowledge Graph** (`graphify-out/graph.json`, `graphify-out/GRAPH_REPORT.md`) — **STRUCTURAL NAVIGATION AID** (always read the actual source file before editing)
+> 3. **Documentation Files** (`PROJECT_STATUS.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `docs/*.md`) — **VERIFIED REFERENCE** (if docs conflict with code, investigate and reconcile)
+> 4. **Conversation History** — **RATIONALE ONLY** (never proof of current repository state)
 
 ---
 
@@ -34,6 +38,8 @@ The business operates three divisions under one cohesive brand:
 - **Design System:** [docs/design-system/SHARED_BRAND_DESIGN_SYSTEM.md](docs/design-system/SHARED_BRAND_DESIGN_SYSTEM.md) and [EXISTING_SAAS_DESIGN_SYSTEM_AUDIT.md](EXISTING_SAAS_DESIGN_SYSTEM_AUDIT.md)
 - **Deployment Guide:** [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
 - **Engineering Standards Rule:** [.agents/rules/project-engineering-standards.md](.agents/rules/project-engineering-standards.md)
+- **Simplification & Anti-Bloat Rule:** [.agents/rules/ponytail.md](.agents/rules/ponytail.md)
+- **Scoped Workflow Skills:** `.agents/skills/` (`feature-development`, `database-changes`, `debugging`, `production-check`, `ui-development`, `security-audit`, `ponytail*`, `fastapi`, `supabase-postgres-best-practices`, `vercel-react-best-practices`, `accessibility`, `seo`)
 
 ---
 
@@ -105,9 +111,23 @@ cd backend
 ```powershell
 cd frontend
 npm run dev
-npm run lint     # tsc --noEmit
-npm run test     # vitest run
-npm run build    # tsc --noEmit && vite build
+npm run typecheck # tsc -p tsconfig.app.json --noEmit
+npm run lint      # tsc -p tsconfig.app.json --noEmit && eslint src
+npm run test      # vitest run
+npm run test:e2e  # playwright test (headless Chromium + local Vite)
+npm run build     # tsc -p tsconfig.app.json --noEmit && vite build
+```
+
+### Codebase Intelligence (`Graphify`) & Hygiene
+```powershell
+# Rebuild AST graph after code changes (excludes backend/.venv, node_modules, dist)
+graphify update . --force
+# Query symbols, callers, and architectural hubs
+python graphify-out/query.py --hubs 15
+python graphify-out/query.py <symbol_or_file>
+python graphify-out/query.py --callers <symbol>
+# Whitespace & diff hygiene
+git diff --check
 ```
 
 ---
@@ -120,6 +140,13 @@ npm run build    # tsc --noEmit && vite build
 - **Frontend Design System**: Follow **Luxury Noir + Ink-on-Bone Editorial** (`#110C07` dark stage, `#F4F1EA`/`#FCFAF6` warm-bone, `#D6A957` champagne gold, `#7A5B14` bronze). Use `Instrument Serif` (weight `400` only, never `font-bold`), `Outfit`, and `JetBrains Mono`. Keep `1px` hairline card borders with zero card-inside-card nesting.
 - **No Fabricated Claims**: Never invent customer testimonials, awards, pricing, or technical specifications.
 - **Deployment Restrictions**: Never deploy to production or run destructive commands against production databases without explicit user authorization.
+- **Rejected / Never-Resurrect Patterns**:
+  - Never import `@supabase/supabase-js` or expose database/backend secrets in `frontend/src/`.
+  - Never hardcode fallback admin passwords or bypass `SECRET_KEY` production validation.
+  - Never allow public availability endpoints (`/api/v1/public/events/availability`) to expose customer PII, venue names, or internal block reasons.
+  - Never let enquiry submission reserve a date; only confirmed bookings and non-expired active holds block availability (`Asia/Kolkata` `DATE`).
+  - Never introduce a separate production API domain while single-project Vercel Services (`vercel.toml`) is active.
+- **Anti-Overengineering & Verification**: Follow [.agents/rules/ponytail.md](.agents/rules/ponytail.md) for minimal, non-speculative diffs. Never rewrite functioning code cosmetically. Never report a check or journey as passing unless you executed it after your final edit and observed zero failures.
 - **Out of Scope**: SaaS backend/auth/tenants/billing/kiosk/guest-sharing, online payment gateways, automated invoicing/GST, warehouse ERP/BOM, shipping APIs, warranty/RMA portals, unofficial WhatsApp automation.
 
 ---
