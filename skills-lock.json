@@ -31,6 +31,24 @@
       "skillPath": "graphify/SKILL.md",
       "computedHash": "9f4f63568cdd0de2a94e887a66cda9a89e55ad0372f166cebf7320dc5a6522e4"
     },
+    "ponytail": {
+      "source": "dietrichgebert/ponytail",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail/SKILL.md",
+      "computedHash": "9feedbe220d039ba30720217b3fce16214817063fb54a48843d89368c86554e9"
+    },
+    "ponytail-audit": {
+      "source": "dietrichgebert/ponytail",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail-audit/SKILL.md",
+      "computedHash": "9375d07b902acf9072a6716d81ab129d274f3a3eab1c47b8a42c38a7a9bb84e7"
+    },
+    "ponytail-review": {
+      "source": "dietrichgebert/ponytail",
+      "sourceType": "github",
+      "skillPath": "skills/ponytail-review/SKILL.md",
+      "computedHash": "2c9b5aa5a37173b464ad227bb53e52e28c519d188b9a320c6e94f977256f72bb"
+    },
     "python-testing-patterns": {
       "source": "wshobson/agents",
       "sourceType": "github",

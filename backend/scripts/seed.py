@@ -89,8 +89,10 @@ async def seed() -> None:
                 printer_options=["DNP Dye-Sub Thermal Printer (4x6 / 2x6 strips)"],
                 display_options=["Integrated Portrait Touch Display"],
                 software_compatibility=(
-                    "Pre-configured for the Frame The Fit Photo Booth SaaS platform; "
-                    "supports browser kiosk and offline capture workflows."
+                    "Compatible with Frame The Fit Software in the browser: DSLR/mirrorless "
+                    "cameras connect via standard webcam-bridge software (direct in-app USB "
+                    "tethering is not implemented), and DNP/Citizen printers operate via the "
+                    "host OS or browser print dialog (no native in-app printer drivers)."
                 ),
                 warranty_info="Support and service terms are provided in your formal quotation.",
                 customization_info="Custom branding and configuration details quoted on request.",

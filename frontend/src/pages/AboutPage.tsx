@@ -29,23 +29,34 @@ export function AboutPage() {
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           <div className="rounded-2xl border border-white/12 bg-stage-card p-6 space-y-2">
-            <p className="font-mono text-xs text-primary">01 · Hardware</p>
+            <p className="font-mono text-xs text-primary">01 · {appConfig.brandName} Hardware</p>
             <h2 className="font-display text-2xl text-white">Studio Enclosures</h2>
             <p className="text-sm text-stage-muted">
-              Anodized aluminium and mirror enclosures designed for quick transport and clean
-              optical performance.
+              Signature oval photo booth hardware engineered for portability, studio lighting, and
+              commercial event reliability.
             </p>
           </div>
           <div className="rounded-2xl border border-white/12 bg-stage-card p-6 space-y-2">
-            <p className="font-mono text-xs text-primary">02 · Software</p>
+            <p className="font-mono text-xs text-primary">02 · {appConfig.saas.brandName}</p>
             <h2 className="font-display text-2xl text-white">SaaS Platform</h2>
             <p className="text-sm text-stage-muted">
               Multi-tenant studio console and offline-capable kiosk software hosted
-              independently for photography businesses.
+              independently at{" "}
+              <a
+                href={appConfig.saas.appUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary underline"
+              >
+                framethefitapp.vercel.app
+              </a>
+              .
             </p>
           </div>
           <div className="rounded-2xl border border-white/12 bg-stage-card p-6 space-y-2">
-            <p className="font-mono text-xs text-primary">03 · Events</p>
+            <p className="font-mono text-xs text-primary">
+              03 · {appConfig.brandName} Event Services
+            </p>
             <h2 className="font-display text-2xl text-white">Live Hospitality</h2>
             <p className="text-sm text-stage-muted">
               Full-service booth rentals across India with on-site attendants and custom print

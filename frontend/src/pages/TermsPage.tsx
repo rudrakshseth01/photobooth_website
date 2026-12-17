@@ -31,6 +31,24 @@ export function TermsPage() {
             Hardware specifications, delivery timelines, and warranty terms are governed by the
             formal written quotation issued for each build.
           </p>
+          <p>
+            Use of {appConfig.saas.brandName} (our independently hosted studio SaaS and guest kiosk
+            platform) is governed separately by the{" "}
+            <a
+              href={appConfig.saas.termsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline"
+            >
+              Software Terms &amp; Conditions
+            </a>
+            .
+          </p>
+          <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
+            Owner Input Pending Before Final Publication: [Legal Entity Name], [Registered
+            Business Address], [Governing Law &amp; Jurisdiction], and [Commercial /
+            Cancellation Policy].
+          </p>
         </div>
       </article>
     </PublicLayout>

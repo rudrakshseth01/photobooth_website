@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowRight,
+  ArrowUpRight,
   Calendar,
   Camera,
   Check,
@@ -22,7 +23,7 @@ const HOME_FAQS: FaqItem[] = [
   {
     question: "How are your three divisions structured?",
     answer:
-      "We operate across Photo Booth Hardware (commercial booth manufacturing and turnkey kits), Photo Booth Software (our independently hosted SaaS platform for studios), and Event Services (full-service photo booth rentals for weddings, corporate activations, and private celebrations in India).",
+      "Frame The Fit operates across Frame The Fit Hardware (commercial booth manufacturing and turnkey kits), Frame The Fit Software (our independently hosted SaaS platform at framethefitapp.vercel.app), and Frame The Fit Events (full-service photo booth rentals for weddings, corporate activations, and private celebrations in India).",
   },
   {
     question: "Does submitting a hardware or event enquiry confirm an order or date?",
@@ -43,8 +44,8 @@ const HOME_FAQS: FaqItem[] = [
 
 export function HomePage() {
   useDocumentMeta(
-    "Create Experiences Worth Remembering",
-    "Professional photo booth experiences, intelligent booth software, and complete hardware solutions for modern events and photography businesses in India."
+    "Photo Booth Hardware, Software & Event Experiences",
+    "Commercial photo booth hardware, Frame The Fit Software (SaaS), and luxury event photo booth services across India."
   );
 
   const {
@@ -94,9 +95,9 @@ export function HomePage() {
             <div className="lg:col-span-5">
               <div className="overflow-hidden rounded-2xl border border-white/12 bg-stage-deep shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]">
                 <img
-                  src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80"
-                  alt="Guests celebrating at a luxury evening event with studio lighting"
-                  className="aspect-[4/5] w-full object-cover"
+                  src="/images/ftf-signature-booth.jpg"
+                  alt="FTF Signature Oval Photo Booth by Frame The Fit set up at a luxury gold-backdrop event"
+                  className="aspect-[4/5] w-full object-cover object-center"
                 />
               </div>
             </div>
@@ -129,7 +130,7 @@ export function HomePage() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
                   Division 01
                 </p>
-                <h3 className="font-display text-2xl text-white">Photo Booth Hardware</h3>
+                <h3 className="font-display text-2xl text-white">Frame The Fit Hardware</h3>
                 <p className="text-sm leading-relaxed text-stage-muted">
                   Commercial-grade DSLR, portable, and mirror enclosures engineered for rapid
                   setup, clean cabling, and high-volume event durability.
@@ -154,19 +155,27 @@ export function HomePage() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
                   Division 02
                 </p>
-                <h3 className="font-display text-2xl text-white">Photo Booth Software</h3>
+                <h3 className="font-display text-2xl text-white">Frame The Fit Software</h3>
                 <p className="text-sm leading-relaxed text-stage-muted">
-                  Our independently hosted multi-tenant SaaS platform powering studio consoles,
+                  Our dedicated multi-tenant SaaS division — powering studio consoles,
                   touchscreen kiosks, offline capture, and instant guest QR galleries.
                 </p>
               </div>
-              <div className="mt-6 pt-5 border-t border-white/10">
+              <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <a
+                  href={appConfig.saas.appUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+                >
+                  Open SaaS Website
+                  <ArrowUpRight className="size-4" />
+                </a>
                 <Link
                   to="/software"
-                  className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+                  className="font-mono text-xs text-stage-muted hover:text-white"
                 >
-                  Discover SaaS Platform
-                  <ArrowRight className="size-4" />
+                  Division Overview
                 </Link>
               </div>
             </article>
@@ -179,7 +188,7 @@ export function HomePage() {
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
                   Division 03
                 </p>
-                <h3 className="font-display text-2xl text-white">Event Services</h3>
+                <h3 className="font-display text-2xl text-white">Frame The Fit Events</h3>
                 <p className="text-sm leading-relaxed text-stage-muted">
                   Bespoke attended photo booth experiences for weddings, corporate galas, and
                   private celebrations with live availability checking.
@@ -322,23 +331,23 @@ export function HomePage() {
       <section className="bg-bone text-foreground py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-6 space-y-5">
+            <div className="lg:col-span-5 space-y-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-bronze">
-                Photo Booth Software (SaaS)
+                {appConfig.saas.brandName} · A Product of {appConfig.brandName}
               </p>
               <h2 className="font-display text-3xl text-foreground sm:text-4xl">
                 Studio Cloud Console paired with an offline-ready Browser Kiosk.
               </h2>
               <p className="text-base leading-relaxed text-muted-foreground">
-                Our independently hosted SaaS platform lets studios run touchscreen kiosks in
-                the browser, separate reusable 2×6/4×6 blueprints from event skins, and
-                deliver instant QR galleries.
+                Built for photo booth studios and event operators: manage studios, events,
+                templates, and operators, continue capturing during venue Wi-Fi interruptions,
+                and deliver guest photos through QR-based sharing.
               </p>
               <ul className="space-y-2.5 text-sm text-foreground">
                 {[
-                  "Multi-tenant studio workspaces with Owner, Admin & Operator roles",
-                  "300 DPI client-side Canvas compositing & Photo / GIF / Boomerang modes",
-                  "Offline IndexedDB session storage with auto-sync outbox & instant QR links",
+                  "Manage studios, events, templates, and operators from one console",
+                  "Create high-quality print layouts, GIFs, and custom event skins",
+                  "Continue capturing offline and automatically sync when connectivity returns",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-2.5">
                     <Check className="mt-0.5 size-4 shrink-0 text-bronze" aria-hidden="true" />
@@ -348,49 +357,39 @@ export function HomePage() {
               </ul>
               <div className="flex flex-wrap gap-3 pt-2">
                 <Button asChild>
-                  <Link to="/software">Explore Software</Link>
+                  <a href={appConfig.saas.appUrl} target="_blank" rel="noopener noreferrer">
+                    Visit Software Website
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a>
                 </Button>
                 <Button asChild variant="secondaryLight">
-                  <Link to="/software/apply">Studio Access</Link>
+                  <a href={appConfig.saas.featuresUrl} target="_blank" rel="noopener noreferrer">
+                    Explore Features
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a>
+                </Button>
+                <Button asChild variant="secondaryLight">
+                  <a href={appConfig.saas.demoUrl} target="_blank" rel="noopener noreferrer">
+                    Book Software Demo
+                    <ArrowUpRight className="size-4" aria-hidden="true" />
+                  </a>
                 </Button>
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-border bg-card p-6 shadow-[0_12px_32px_-18px_rgba(0,0,0,0.22)]">
-                <div className="flex items-center justify-between border-b border-border pb-4">
-                  <span className="font-mono text-xs uppercase tracking-wider text-bronze">
-                    SaaS Platform Architecture
-                  </span>
-                  <span className="rounded-full border border-emerald-600/25 bg-emerald-50 px-2.5 py-0.5 font-mono text-[11px] text-emerald-800">
-                    Independently Hosted
-                  </span>
-                </div>
-                <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="rounded-xl border border-border bg-muted p-4">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                      Studio Console
-                    </p>
-                    <p className="mt-1 font-display text-xl text-foreground">
-                      Event &amp; Template Control
-                    </p>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      Manage branding, print layouts, and sharing rules before arriving on site.
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-white/12 bg-stage p-4 text-stage-foreground">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-primary">
-                      Guest Kiosk
-                    </p>
-                    <p className="mt-1 font-display text-xl text-white">
-                      Touchscreen &amp; QR Delivery
-                    </p>
-                    <p className="mt-1 text-xs text-stage-muted">
-                      Clean dark-stage capture flow designed for low-light event venues.
-                    </p>
-                  </div>
-                </div>
-              </div>
+            <div className="lg:col-span-7">
+              <figure className="overflow-hidden rounded-2xl border border-border bg-card shadow-[0_12px_32px_-18px_rgba(0,0,0,0.22)]">
+                <img
+                  src="/images/saas-studio-console.png"
+                  alt="Frame The Fit Software Studio Cloud Console showing event status, camera readiness, and operator quick actions"
+                  loading="lazy"
+                  className="w-full h-auto block"
+                />
+                <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-border bg-muted px-4 py-2.5 text-xs text-muted-foreground">
+                  <span>Frame The Fit Software — Studio Cloud Console</span>
+                  <span className="font-mono text-[11px] text-bronze">framethefitapp.vercel.app</span>
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -401,18 +400,22 @@ export function HomePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-14">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-white/12 bg-stage-deep">
+              <figure className="overflow-hidden rounded-2xl border border-white/12 bg-stage-deep">
                 <img
-                  src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80"
-                  alt="Elegant wedding reception celebration"
+                  src="/images/saas-kiosk-review.png"
+                  alt="Frame The Fit live guest kiosk screen displaying a wedding 2x6 keepsake strip, single-photo retake, and instant QR delivery"
                   loading="lazy"
-                  className="aspect-[16/10] w-full object-cover"
+                  className="w-full h-auto block"
                 />
-              </div>
+                <figcaption className="flex items-center justify-between border-t border-white/10 bg-black/50 px-4 py-2.5 text-xs text-stage-muted">
+                  <span>Custom 2×6 Keepsake Strips &amp; Instant Guest QR Delivery</span>
+                  <span className="font-mono text-[11px] text-primary">On-Site Experience</span>
+                </figcaption>
+              </figure>
             </div>
             <div className="lg:col-span-6 space-y-5">
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-primary">
-                Event Services · India
+                Frame The Fit Events · India
               </p>
               <h2 className="font-display text-3xl text-white sm:text-4xl">
                 Attended photo booth hospitality for weddings &amp; corporate galas.
@@ -536,18 +539,24 @@ export function HomePage() {
               Ready to Begin
             </p>
             <h2 className="font-display text-3xl text-white sm:text-4xl">
-              Discuss Hardware, Software, or an Upcoming Event
+              Enquire for Hardware, Event Dates, or Software
             </h2>
             <p className="mx-auto max-w-xl text-sm leading-relaxed text-stage-muted sm:text-base">
-              Reach our commercial team directly for tailored booth quotations or event date
-              availability across India.
+              Reach our commercial team for booth quotations and event availability, or launch the
+              dedicated SaaS portal for studio demos and onboarding.
             </p>
             <div className="flex flex-wrap justify-center gap-3 pt-2">
               <Button asChild>
-                <Link to="/contact">Contact Commercial Team</Link>
+                <Link to="/contact">Hardware &amp; Event Enquiry</Link>
               </Button>
               <Button asChild variant="secondaryDark">
                 <Link to="/events/availability">Check Event Dates</Link>
+              </Button>
+              <Button asChild variant="secondaryDark">
+                <a href={appConfig.saas.demoUrl} target="_blank" rel="noopener noreferrer">
+                  Book Software Demo
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </a>
               </Button>
             </div>
           </div>

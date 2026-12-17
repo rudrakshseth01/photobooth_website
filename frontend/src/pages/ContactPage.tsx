@@ -1,10 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { useState } from "react";
 import { EventEnquiryForm } from "@/components/forms/EventEnquiryForm";
 import { HardwareEnquiryForm } from "@/components/forms/HardwareEnquiryForm";
 import { PublicLayout } from "@/components/layout/PublicLayout";
 import { useDocumentMeta } from "@/hooks/useDocumentMeta";
+import { appConfig } from "@/lib/config";
 import { publicApi } from "@/services/publicApi";
 import { cn } from "@/lib/utils";
 
@@ -40,6 +41,46 @@ export function ContactPage() {
             Select Hardware Quote or Event Services Enquiry below. Every submission generates a
             unique commercial reference number.
           </p>
+        </div>
+
+        <div className="rounded-2xl border border-white/12 bg-stage-card p-5 sm:p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
+              {appConfig.saas.brandName}
+            </p>
+            <p className="text-sm text-stage-muted">
+              Looking for photo booth software for your studio? Explore{" "}
+              <a
+                href={appConfig.saas.appUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white underline hover:text-primary"
+              >
+                {appConfig.saas.brandName}
+              </a>
+              , request a demo or apply for a studio account.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <a
+              href={appConfig.saas.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-4 text-xs font-medium text-white hover:bg-white/10"
+            >
+              Book a Demo
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href={appConfig.saas.signupUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-primary px-4 text-xs font-semibold text-primary-foreground hover:brightness-110"
+            >
+              Apply for Studio
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         {siteConfig &&

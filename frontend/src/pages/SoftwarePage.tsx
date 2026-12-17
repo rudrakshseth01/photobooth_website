@@ -17,59 +17,50 @@ import { appConfig } from "@/lib/config";
 
 const SOFTWARE_FAQS: FaqItem[] = [
   {
-    question: "How do I access the Frame The Fit SaaS application?",
+    question: "How do I access Frame The Fit Software?",
     answer:
-      "The Frame The Fit Studio Cloud & Kiosk OS is hosted independently at framethefitapp.vercel.app. Studios can sign in, apply for a studio workspace, or request a demo directly through the links on this page.",
+      "Frame The Fit Software is hosted independently at framethefitapp.vercel.app. Studios can sign in, apply for a studio account, or request a demo directly through the links on this page.",
   },
   {
-    question: "Does the kiosk work if venue Wi-Fi drops mid-event?",
+    question: "Does the kiosk keep working if venue Wi-Fi drops?",
     answer:
-      "Yes. Sessions save into browser IndexedDB first via an auto-sync upload outbox, so spotty venue Wi-Fi never stops shooting and pending uploads drain automatically on reconnect.",
+      "Yes. Guests can continue capturing during venue Wi-Fi interruptions, and sessions automatically synchronize once connectivity returns.",
   },
   {
-    question: "How are templates and print layouts handled?",
+    question: "How are templates, prints, and guest sharing handled?",
     answer:
-      "Reusable print blueprints (2×6 double strips, 4×6 grids, single portraits, square GIF layouts) are separated from event skins. Client-side 300 DPI Canvas 2D compositing renders digital downloads, duplicated print sheets, and 4-frame GIFs directly in the browser.",
+      "Studios can create high-quality print layouts (such as 2×6 strips and 4×6 grids), GIFs, and event skins, then deliver guest photos through instant QR-based sharing and mobile galleries.",
   },
   {
     question: "How is SaaS pricing structured?",
     answer:
-      "Frame The Fit uses enquiry-led studio pricing tailored to your monthly event cadence and active kiosk count. Apply for a studio account or book a demo to receive a custom studio quote.",
+      "Frame The Fit Software uses enquiry-led studio pricing tailored to your monthly event cadence and active kiosk count. Apply for a studio account or book a demo to receive a custom studio quote.",
   },
 ];
 
 function ExternalSaasAction({
   href,
   label,
-  fallbackTo = "/software/apply",
   variant = "primary",
 }: {
   href: string;
   label: string;
-  fallbackTo?: string;
   variant?: "primary" | "secondaryDark" | "secondaryLight";
 }) {
-  if (href) {
-    return (
-      <Button asChild variant={variant}>
-        <a href={href} target="_blank" rel="noopener noreferrer">
-          {label}
-          <ArrowUpRight className="size-4" aria-hidden="true" />
-        </a>
-      </Button>
-    );
-  }
   return (
     <Button asChild variant={variant}>
-      <Link to={fallbackTo}>{label}</Link>
+      <a href={href} target="_blank" rel="noopener noreferrer">
+        {label}
+        <ArrowUpRight className="size-4" aria-hidden="true" />
+      </a>
     </Button>
   );
 }
 
 export function SoftwarePage() {
   useDocumentMeta(
-    "Photo Booth Software (SaaS) — Studio Cloud & Kiosk OS",
-    "Run touchscreen photo booth kiosks in the browser with 300 DPI compositing, separated blueprints & event skins, offline IndexedDB capture, and instant QR delivery."
+    "Frame The Fit Software — Studio Cloud & Kiosk OS (SaaS)",
+    "Frame The Fit Software is our dedicated SaaS division at framethefitapp.vercel.app for photo booth operators and studios."
   );
 
   const { saas } = appConfig;
@@ -78,36 +69,57 @@ export function SoftwarePage() {
     <PublicLayout>
       {/* Hero */}
       <section className="stage-glow pt-28 pb-16 sm:pt-36 sm:pb-24">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 space-y-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-primary">
-            Division 02 · Studio Cloud &amp; Kiosk OS (SaaS)
-          </p>
-          <h1 className="max-w-3xl font-display text-4xl leading-[1.06] text-white sm:text-5xl lg:text-6xl">
-            Photo Booth Software Built for Modern Event Studios.
-          </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-stage-muted sm:text-lg">
-            Run touchscreen kiosks in the browser, customize print skins, shoot through offline
-            venues with IndexedDB persistence, and deliver instant QR downloads to guests.
-          </p>
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6 space-y-6">
+            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-primary">
+              Division 02 · {saas.brandName} — A Product of {appConfig.brandName}
+            </p>
+            <h1 className="font-display text-4xl leading-[1.06] text-white sm:text-5xl lg:text-6xl">
+              Photo Booth Software Built for Modern Event Studios.
+            </h1>
+            <p className="text-base leading-relaxed text-stage-muted sm:text-lg">
+              Run touchscreen kiosks in the browser, create high-quality print layouts and
+              event skins, continue capturing during venue Wi-Fi interruptions, and deliver
+              guest photos through instant QR-based sharing.
+            </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <ExternalSaasAction href={saas.signupUrl} label="Apply for a Studio Account" />
-            <ExternalSaasAction
-              href={saas.demoUrl}
-              label="Book a Demo"
-              fallbackTo="/contact"
-              variant="secondaryDark"
-            />
-            <ExternalSaasAction
-              href={saas.appUrl}
-              label="Launch App"
-              variant="secondaryDark"
-            />
-            <ExternalSaasAction
-              href={saas.loginUrl}
-              label="Sign In"
-              variant="secondaryDark"
-            />
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <ExternalSaasAction href={saas.appUrl} label="Visit Software Website" />
+              <ExternalSaasAction
+                href={saas.signupUrl}
+                label="Apply for Studio Account"
+                variant="secondaryDark"
+              />
+              <ExternalSaasAction
+                href={saas.demoUrl}
+                label="Book a Demo"
+                variant="secondaryDark"
+              />
+              <ExternalSaasAction
+                href={saas.pricingUrl}
+                label="Pricing"
+                variant="secondaryDark"
+              />
+              <ExternalSaasAction
+                href={saas.loginUrl}
+                label="Sign In"
+                variant="secondaryDark"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <figure className="overflow-hidden rounded-2xl border border-white/12 bg-black/50 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.8)]">
+              <img
+                src="/images/saas-kiosk-review.png"
+                alt="Frame The Fit Software live kiosk review screen showing 2x6 photo strip, retake controls, theme switcher, and QR download"
+                className="w-full h-auto block"
+              />
+              <figcaption className="flex items-center justify-between border-t border-white/10 bg-black/60 px-4 py-2.5 text-xs text-stage-muted">
+                <span>Live Kiosk Review &amp; QR Share Screen</span>
+                <span className="font-mono text-[11px] text-primary">framethefitapp.vercel.app</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
@@ -120,11 +132,19 @@ export function SoftwarePage() {
               Platform Capabilities
             </p>
             <h2 className="font-display text-3xl sm:text-4xl">
-              Multi-Console Architecture: Studio Cloud Meets Mobile Delivery
+              Studio Operations Meet Effortless Guest Delivery
             </h2>
             <p className="text-base text-muted-foreground">
-              Built to keep booth sessions responsive on site—even when venue Wi-Fi drops
-              mid-event.
+              Built to keep booth sessions responsive on site—and{" "}
+              <a
+                href={saas.featuresUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-bronze underline"
+              >
+                view full technical specifications on {saas.brandName}
+              </a>
+              .
             </p>
           </div>
 
@@ -132,33 +152,33 @@ export function SoftwarePage() {
             {[
               {
                 icon: Laptop,
-                title: "Multi-Tenant Workspaces & Roles",
-                desc: "Isolated studio accounts with Owner, Admin, and Operator permissions plus Draft, Active, Paused, Completed, and Archived event states.",
+                title: "Studios, Events & Operators",
+                desc: "Manage isolated studio workspaces, role-based team access (Owner, Admin, Operator), and event lifecycles from one console.",
               },
               {
                 icon: Layers,
-                title: "Separated Blueprints & Event Skins",
-                desc: "Define photo slot coordinates once (2×6 double strips, 4×6 grids, portraits, square GIFs), then swap custom backgrounds, PNG overlays, and typography.",
+                title: "Reusable Layouts & Event Skins",
+                desc: "Create high-quality print layouts (2×6 strips, 4×6 grids, portraits, GIFs) once, then customize backgrounds, overlays, and typography per event.",
               },
               {
                 icon: Sparkles,
-                title: "300 DPI Browser Compositing",
-                desc: "Client-side Canvas 2D compositing renders digital downloads, duplicated print sheets, and 4-frame animated GIFs without server rendering delays.",
+                title: "Instant Browser Print & GIF Rendering",
+                desc: "Generate 300 DPI print-ready sheets, digital downloads, and animated GIFs right in the browser without waiting on server queues.",
               },
               {
                 icon: WifiOff,
-                title: "Offline IndexedDB & Auto-Sync Outbox",
-                desc: "Sessions save into browser IndexedDB first so spotty venue Wi-Fi never stops shooting; pending uploads drain automatically on reconnect.",
+                title: "Offline Venue Resilience",
+                desc: "Continue capturing during venue Wi-Fi interruptions and automatically synchronize pending guest sessions when connectivity returns.",
               },
               {
                 icon: QrCode,
-                title: "Live Guest Review & QR Delivery",
-                desc: "Photo, GIF, and Boomerang modes with template-aware framing guides, color filters, single-photo retakes, theme switching, and instant QR/gallery links.",
+                title: "QR Sharing & Mobile Galleries",
+                desc: "Offer Photo, GIF, and Boomerang capture with retakes, then deliver guest photos through instant QR-based sharing and live event galleries.",
               },
               {
                 icon: ShieldCheck,
-                title: "Device Pairing, PIN & 7-Day Trash",
-                desc: "Paired kiosk device codes, 6-digit booth attendant PINs, configurable post-event gallery policies, and 7-day soft-delete event restoration.",
+                title: "Paired Kiosks & Attendant Controls",
+                desc: "Pair booth devices quickly with temporary codes, protect on-site kiosk settings behind an attendant PIN, and control post-event gallery access.",
               },
             ].map((feat) => {
               const Icon = feat.icon;
@@ -219,7 +239,11 @@ export function SoftwarePage() {
               <ExternalSaasAction
                 href={saas.demoUrl}
                 label="Request Pricing / Demo"
-                fallbackTo="/contact"
+                variant="secondaryDark"
+              />
+              <ExternalSaasAction
+                href={saas.featuresUrl}
+                label="Explore Full Features"
                 variant="secondaryDark"
               />
             </div>

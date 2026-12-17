@@ -246,18 +246,19 @@ export function HardwarePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-1 gap-8 md:grid-cols-3">
           <div className="rounded-2xl border border-border bg-card p-6 space-y-3">
             <Cpu className="size-5 text-bronze" />
-            <h3 className="font-display text-2xl">Camera &amp; Printer Bays</h3>
+            <h3 className="font-display text-2xl">Physical Camera &amp; Printer Bays</h3>
             <p className="text-sm text-muted-foreground">
-              Configurable for DSLR/mirrorless optical mounts, capacitive touch displays, and
-              standard dye-sub thermal printers.
+              The physical enclosure accommodates DSLR/mirrorless cameras, a portrait
+              touchscreen, and a lower shelf sized for DNP or Citizen dye-sub thermal printers.
             </p>
           </div>
           <div className="rounded-2xl border border-border bg-card p-6 space-y-3">
             <Check className="size-5 text-bronze" />
-            <h3 className="font-display text-2xl">Software Compatibility</h3>
+            <h3 className="font-display text-2xl">Software Integration Scope</h3>
             <p className="text-sm text-muted-foreground">
-              Tested with our Photo Booth SaaS platform and compatible with standard Windows and
-              iPadOS capture workflows.
+              With {appConfig.saas.brandName}, DSLR cameras connect via standard webcam-bridge
+              software (direct USB tethering is not implemented) and printers use the host OS or
+              browser print dialog (no native in-app printer drivers).
             </p>
           </div>
           <div className="rounded-2xl border border-border bg-card p-6 space-y-3">

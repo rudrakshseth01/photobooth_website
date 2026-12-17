@@ -41,7 +41,7 @@ export function EventsPage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6 space-y-6">
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-primary">
-              Division 03 · Event Services (India)
+              Division 03 · Frame The Fit Events (India)
             </p>
             <h1 className="font-display text-4xl leading-[1.06] text-white sm:text-5xl lg:text-6xl">
               Experiential Photography for Remarkable Gatherings.
@@ -67,9 +67,9 @@ export function EventsPage() {
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-white/12 bg-stage-deep">
               <img
-                src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1200&q=80"
-                alt="Guests enjoying an evening wedding reception"
-                className="aspect-[16/11] w-full object-cover"
+                src="/images/ftf-signature-booth.jpg"
+                alt="Frame The Fit Signature Oval Photo Booth set up in front of a luxury gold-sequin wedding backdrop"
+                className="aspect-[4/5] max-h-[520px] w-full object-cover object-center"
               />
             </div>
           </div>

@@ -1,5 +1,5 @@
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const NAV_LINKS = [
   { to: "/hardware", label: "Hardware" },
   { to: "/software", label: "Software" },
-  { to: "/events", label: "Event Services" },
+  { to: "/events", label: "Events" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ];
@@ -25,14 +25,14 @@ export function PublicLayout({ children }: { children: ReactNode }) {
             <img
               src="/logo.png"
               alt={`${appConfig.brandName} logo`}
-              className="h-9 w-auto rounded-lg border border-primary/40 bg-black/90 object-contain px-1.5 py-1"
+              className="h-9 w-auto rounded-lg border border-primary/35 bg-[#0B0805] object-contain px-1.5 py-1"
             />
             <span className="leading-tight">
               <span className="block font-display text-lg text-white">
                 {appConfig.brandName}
               </span>
               <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-stage-muted">
-                Hardware · SaaS · Events
+                Hardware · Software · Events
               </span>
             </span>
           </Link>
@@ -141,7 +141,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                 <img
                   src="/logo.png"
                   alt={`${appConfig.brandName} logo`}
-                  className="h-8 w-auto rounded-lg border border-primary/40 bg-black/90 object-contain px-1.5 py-0.5"
+                  className="h-8 w-auto rounded-lg border border-primary/35 bg-[#0B0805] object-contain px-1.5 py-0.5"
                 />
                 <span className="font-display text-xl text-white">
                   {appConfig.brandName}
@@ -160,17 +160,28 @@ export function PublicLayout({ children }: { children: ReactNode }) {
               <ul className="mt-4 space-y-2 text-sm text-stage-muted">
                 <li>
                   <Link to="/hardware" className="inline-flex min-h-[44px] sm:min-h-0 items-center hover:text-white">
-                    Photo Booth Hardware
+                    Frame The Fit Hardware
                   </Link>
                 </li>
                 <li>
                   <Link to="/software" className="inline-flex min-h-[44px] sm:min-h-0 items-center hover:text-white">
-                    Photo Booth Software (SaaS)
+                    Frame The Fit Software
                   </Link>
                 </li>
                 <li>
+                  <a
+                    href={appConfig.saas.appUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] sm:min-h-0 items-center gap-1 text-primary/90 hover:text-primary"
+                  >
+                    Launch SaaS Portal
+                    <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                  </a>
+                </li>
+                <li>
                   <Link to="/events" className="inline-flex min-h-[44px] sm:min-h-0 items-center hover:text-white">
-                    Event Services
+                    Frame The Fit Events
                   </Link>
                 </li>
                 <li>

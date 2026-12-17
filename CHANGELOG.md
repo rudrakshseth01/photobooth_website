@@ -4,6 +4,26 @@ All notable development runs and changes to this repository are documented here.
 
 ---
 
+## 2026-12-17 — Phase 6: Parent Website Brand & SaaS Synchronization
+- **Purpose:** Align the Parent website (`framethefit.vercel.app`) with `Frame The Fit Software` (`framethefitapp.vercel.app`) per `docs/audits/CROSS_WEBSITE_BRAND_AND_PRODUCT_SYNC_AUDIT.md`.
+- **Files Changed:**
+  - `frontend/src/pages/HardwarePage.tsx`, `frontend/src/pages/HardwareDetailPage.tsx`, `backend/scripts/seed.py`: Clarified physical camera/printer bay support vs. SaaS webcam-bridge & OS print-dialog integration (no direct USB tethering or native printer drivers).
+  - `frontend/src/pages/SoftwarePage.tsx`, `frontend/src/pages/HomePage.tsx`: Replaced low-level technical jargon (`IndexedDB`, `Canvas 2D`, `7-day soft-delete`) with customer-facing benefits and added direct links to `framethefitapp.vercel.app/features`.
+  - `frontend/src/pages/ContactPage.tsx`, `frontend/src/pages/AboutPage.tsx`: Added integrated `Frame The Fit Software` cross-navigation card on `/contact` and unified division naming on `/about`.
+  - `frontend/src/hooks/useDocumentMeta.ts`, `frontend/index.html`: Added dynamic `<link rel="canonical">` per route and `Organization` JSON-LD.
+  - `frontend/src/pages/PrivacyPolicyPage.tsx`, `frontend/src/pages/TermsPage.tsx`: Explicitly listed pending owner-input legal fields without fabricating details.
+- **Note:** Production Supabase `hardware_products` record was not modified; requires manual update or re-seed.
+
+---
+
+## 2026-12-17 — Cross-Website Brand, Product & Customer-Journey Synchronization Audit + Ponytail Skills
+- **Purpose:** Install `ponytail` skills (`ponytail`, `ponytail-review`, `ponytail-audit`) into `.agents/skills/` and perform a read-only audit comparing live `https://framethefit.vercel.app/` (Parent) and `https://framethefitapp.vercel.app/` (SaaS).
+- **Files Created/Updated:**
+  - Created `docs/audits/CROSS_WEBSITE_BRAND_AND_PRODUCT_SYNC_AUDIT.md` (scoring, page-by-page audits, comparison matrix, brand architecture, P0–P2 plan, and scoped CLI prompts).
+  - Updated `PROJECT_STATUS.md` and `CHANGELOG.md` to record audit findings (zero source code modified).
+
+---
+
 ## 2026-12-17 — Strict Enquiry Form Validation (Frontend + Backend)
 - **Purpose:** Harden validation on Hardware & Event enquiry forms (`HardwareEnquiryForm.tsx`, `EventEnquiryForm.tsx`, `backend/app/schemas/enquiry.py`).
 - **Changes:** Enforced 10–15 digit phone/WhatsApp format, trimmed non-blank letter checks on names/cities/states, blocked past IST event dates, enabled `onBlur` validation, synced async `products` `<select>` default in `HardwareEnquiryForm`, and expanded Vitest assertions.

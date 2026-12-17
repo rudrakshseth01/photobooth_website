@@ -27,6 +27,25 @@ export function PrivacyPolicyPage() {
             We do not collect or process payment card details on this website. Commercial
             confirmations and advance verification are handled directly by our operations team.
           </p>
+          <p>
+            Studio SaaS workspaces, staff authentication, commercial SaaS enquiries, and guest
+            photo galleries are operated on our dedicated software platform ({appConfig.saas.brandName})
+            under its own{" "}
+            <a
+              href={appConfig.saas.privacyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline"
+            >
+              Software Privacy Policy
+            </a>
+            .
+          </p>
+          <p className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-xs text-amber-200">
+            Owner Input Pending Before Final Publication: [Legal Entity Name], [Registered
+            Business Address], [Privacy / Grievance Officer &amp; Contact Email], and [Data
+            Retention Schedule].
+          </p>
         </div>
       </article>
     </PublicLayout>

@@ -126,6 +126,12 @@ export function HardwareDetailPage() {
                 {product.software_compatibility ? (
                   <p className="text-sm text-stage-muted">{product.software_compatibility}</p>
                 ) : null}
+                <p className="text-xs text-stage-muted">
+                  Physical bays accommodate DSLR/mirrorless cameras and DNP/Citizen printers. In
+                  Frame The Fit Software, cameras connect via webcam-bridge software (no direct
+                  USB tethering) and printing uses the host OS/browser print dialog (no native
+                  in-app drivers).
+                </p>
                 {product.warranty_info ? (
                   <p className="text-xs text-white/75 pt-2 border-t border-white/10">
                     {product.warranty_info}
